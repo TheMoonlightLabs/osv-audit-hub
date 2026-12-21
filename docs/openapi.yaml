@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: OSV Audit Hub Worker API
+  version: 0.1.0
+  description: Lightweight Cloudflare Worker API for single and batch OSV vulnerability queries.
+servers:
+  - url: https://an-kai-osv-audit.moonlightlabs.workers.dev
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
+  /v1/audit:
+    post:
+      summary: Audit a single package or batch of packages
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [name, ecosystem]
+                  properties:
+                    name: { type: string, example: lodash }
+                    ecosystem: { type: string, example: npm }
+                    version: { type: string, example: 4.17.20 }
+                - type: object
+                  required: [packages]
+                  properties:
+                    packages:
+                      type: array
+                      items:
+                        type: object
+                        required: [name, ecosystem]
+                        properties:
+                          name: { type: string }
+                          ecosystem: { type: string }
+                          version: { type: string }
+      responses:
+        "200":
+          description: Audit results
+        "400":
+          description: RFC 7807 validation error
+  /v1/audit/batch:
+    post:
+      summary: Batch audit packages via OSV querybatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [packages]
+              properties:
+                packages:
+                  type: array
+                  items:
+                    type: object
+                    required: [name, ecosystem]
+                    properties:
+                      name: { type: string }
+                      ecosystem: { type: string }
+                      version: { type: string }
+      responses:
+        "200":
+          description: Batch audit results
+        "400":
+          description: RFC 7807 validation error
