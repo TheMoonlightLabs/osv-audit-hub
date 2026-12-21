@@ -1,0 +1,24 @@
+{
+  "gateway": "https://an-sable-x402-gateway.moonlightlabs.workers.dev/v1/meter/proxy",
+  "upstream_base": "https://an-kai-osv-audit.moonlightlabs.workers.dev",
+  "protocol": "x402",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "tiers": [
+    {
+      "name": "free_core",
+      "description": "Direct self-hosted or free-tier OSV lookups remain free and open.",
+      "price_usdc": "0"
+    },
+    {
+      "name": "metered_audit",
+      "description": "Pay-per-request metered OSV audit via HTTP 402 (Base USDC) or Stripe metered billing.",
+      "price_usdc": "0.002",
+      "example_url": "https://an-sable-x402-gateway.moonlightlabs.workers.dev/v1/meter/proxy?target=https://an-kai-osv-audit.moonlightlabs.workers.dev/health&price_usdc=0.002"
+    }
+  ],
+  "owner_settlement": {
+    "x402_pay_to": "REPLACE_WITH_OWNER_BASE_EVM_ADDRESS",
+    "stripe_meter_event": "osv_audit_call"
+  }
+}
